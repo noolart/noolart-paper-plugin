@@ -211,15 +211,13 @@ public class NoolartPaperPlugin extends JavaPlugin {
         Objects.requireNonNull(getCommand("slice")).setExecutor(new Slice(this));
         Objects.requireNonNull(getCommand("electrical")).setExecutor(new ElectricalProspecting(this));
         Objects.requireNonNull(getCommand("image")).setExecutor(new Image(this));
-        Objects.requireNonNull(getCommand("video")).setExecutor(new Video(this));
         Objects.requireNonNull(getCommand("diagonal")).setExecutor(new Diagonal(this));
-        Objects.requireNonNull(getCommand("text")).setExecutor(new Text(this));
         Objects.requireNonNull(getCommand("textRemove")).setExecutor(new TextRemove(this));
 
 
 
 
-        Bukkit.getScheduler().runTaskTimerAsynchronously(this, () -> {
+        Bukkit.getScheduler().runTaskTimer(this, () -> {
             for (Player p : Bukkit.getOnlinePlayers()) {
                 Block b = p.getTargetBlock(20);
 
@@ -237,7 +235,6 @@ public class NoolartPaperPlugin extends JavaPlugin {
                         res.append(" ").append(key).append("=").append(Materials.getString(b.getType().toString().toLowerCase(), key));
                     //}
                 }
-                p.sendActionBar();
                 p.sendActionBar(res.toString());
             }
 
