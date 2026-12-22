@@ -22,8 +22,8 @@ The [plugin descriptor](NoolartPaper/src/main/resources/plugin.yml) is the autho
 - Paper API 1.16.5 snapshot and the dependencies declared in the [POM](NoolartPaper/pom.xml).
 
 ```bash
-git clone https://github.com/noolart/NoolartPaperPlugin.git
-cd NoolartPaperPlugin
+git clone https://github.com/noolart/noolart-paper-plugin.git
+cd noolart-paper-plugin
 mvn -f NoolartPaper/pom.xml clean package
 ```
 
